@@ -1,36 +1,71 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+# AGENTS.md — Project Instructions
 
-## What Lovable manages
+## 1. Project Overview
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
+This repository contains Ernar Abdizhaleluly's personal portfolio website, developed with Lovable AI as part of the TSIS #01 Software Engineering assignment.
 
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+**Live Website:** https://ernar-abdizhaleluly.lovable.app/
 
-## Project rules
-- All copy, projects and translations live in src/content/site.ts (one Dict per language); components never hardcode text. Why: easy updates and complete KZ/EN/RU parity.
-- Contact links are configured in `contacts` in src/content/site.ts; empty values render as "to be added". Why: no invented contact details.
-- Keep language state and navigation in the root layout, with existing home section anchors preserved; separate content pages share the same language selection without changing published URLs.
-- Keep factual race results in src/content/site.ts and uploaded photo pointers in a dedicated gallery; localized presentation must not alter results or imply unverified photo-to-race associations.
+## 2. Technology Stack
+
+- React
+- TypeScript
+- Tailwind CSS
+- Lovable AI
+
+## 3. Project Scope
+
+The website presents:
+
+- Personal introduction and background
+- Education and professional experience
+- IT projects and achievements
+- Sport achievements and race results
+- Skills, interests, and extracurricular activities
+- Professional contact information
+
+## 4. Development Guidelines
+
+- Maintain clean, readable, and reusable code.
+- Use responsive layouts for desktop, tablet, and mobile.
+- Preserve the existing visual identity and design consistency.
+- Keep content separate from presentation where practical.
+- Use semantic HTML and accessible UI components.
+- Avoid unnecessary dependencies and duplicated code.
+- Do not introduce placeholder content or fabricated information.
+
+## 5. Language Requirements
+
+- Support Kazakh, Russian, and English.
+- Keep translations accurate and consistent.
+- Ensure all essential interface elements are translated.
+- Preserve correct UTF-8 character encoding.
+
+## 6. Quality and Security
+
+- Test navigation and internal links after changes.
+- Verify responsive behavior across screen sizes.
+- Check images, buttons, and language switching.
+- Do not expose passwords, API keys, or private information.
+- Use meaningful alternative text for images.
+
+## 7. Acceptance Criteria
+
+Any new change must:
+
+- Work correctly on the published website.
+- Preserve existing functionality.
+- Support all three languages where applicable.
+- Follow responsive design principles.
+- Maintain accessibility and code consistency.
+
+## 8. Project Commands
+
+Use the commands defined in `package.json`. For a standard Vite-based setup:
+
+- `npm install` — install dependencies.
+- `npm run dev` — start the development server.
+- `npm run build` — create a production build.
+- `npm run preview` — preview the production build.
+
+Do not assume commands are available without checking `package.json` first.
